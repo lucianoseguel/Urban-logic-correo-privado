@@ -1,103 +1,191 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paquetería | Urban Logic</title>
-    
-    <script src="scripts/scrollreveal.js"></script>
-    <link rel="icon" href="images/icono.png" type="image/png">
-
-    <script src="assets/js/color-modes.js"></script>
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/navbars-offcanvas/">
-    <meta name="generator" content="Hugo 0.122.0">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@docsearch/css@3">
-    <link href="assets/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="navbars-offcanvas.css" rel="stylesheet">
-    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
-    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/footers/">
-    <link rel="stylesheet" href="styles/paqueteria.css">
-    
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicio de paquetería y encomiendas hasta 50 kg con entregas en 24 y 48 hs y seguimiento en tiempo real.">
+  <title>Paquetería | Urban Logic</title>
+  <link rel="icon" href="images/icono.png" type="image/png">
+  <link rel="stylesheet" href="styles/styles.css">
+  <script src="scripts/scrollreveal.js" defer></script>
 </head>
 <body>
-    <a href="https://wa.link/wl1j5v" target="_blank"><img class="whatsapp-btn" src="https://img.icons8.com/?size=100&id=16713&format=png&color=000000" alt="wsp"></a>
-    
-        
 
+  <!-- NAVBAR -->
+  <header class="ul-header">
+    <nav class="ul-container ul-nav" aria-label="Navegación principal">
+      <a class="ul-brand" href="index.html">
+        <img src="images/logo.png" alt="Logo Urban Logic">
+        <span class="ul-brand-text">
+          <span class="ul-brand-name">URBAN LOGIC</span>
+          <span class="ul-brand-sub">Correo Privado</span>
+        </span>
+      </a>
 
-        <!---------------------------------------------------------NAV------------------------------------------------------------->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="navback" aria-label="Offcanvas navbar large">
-            <div class="container-fluid">
-              <a class="navbar-brand" href="/"><img id="icoprincipal" src="images/logo.png" alt="logo"></a>
-              <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar2" aria-controls="offcanvasNavbar2" aria-label="Toggle navigation">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"  class="bi bi-list-nested" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M4.5 11.5A.5.5 0 0 1 5 11h10a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5m-2-4A.5.5 0 0 1 3 7h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m-2-4A.5.5 0 0 1 1 3h10a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5"/>
-                </svg>
-              </button>
-              <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="offcanvasNavbar2" aria-labelledby="offcanvasNavbar2Label">
-                <div class="offcanvas-header">
-                  <h5 class="offcanvas-title" id="offcanvasNavbar2Label">urban logic</h5>
-                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-                </div>
-                <div class="offcanvas-body">
-                  <ul class="navbar-nav justify-content-end flex-grow-1 pe-3" id="listanav">
-                    <li class="nav-item">
-                        <button class="nav-link " data-bs-dismiss="offcanvas" aria-label="Close">
-                            <a href="index.html" class="nav-link ">Home</a>
-                        </button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link " data-bs-dismiss="offcanvas" aria-label="Close">
-                            <a href="paqueteria.html" class="nav-link active">Paquetería</a>
-                        </button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link " data-bs-dismiss="offcanvas" aria-label="Close">
-                            <a href="postal.html" class="nav-link ">Postal</a>
-                        </button>
-                    </li>
-                    <li class="nav-item">
-                        <button class="nav-link " data-bs-dismiss="offcanvas" aria-label="Close">
-                            <a href="destinos.html" class="nav-link ">Destinos</a>
-                        </button>
-                      </li>
-                    <li class="nav-item">
-                        <button class="nav-link " data-bs-dismiss="offcanvas" aria-label="Close">
-                            <a href="nosotros.html" class="nav-link ">Nosotros</a>
-                        </button>
-                      </li>
-        
-                    
-                  </ul>
-                  
-                </div>
+      <div class="ul-nav-drawer" data-nav-drawer>
+        <ul class="ul-nav-links">
+          <li><a href="index.html" class="ul-nav-link">Inicio</a></li>
+          <li class="ul-dropdown">
+            <button type="button" class="ul-nav-link ul-dropdown-toggle active" aria-expanded="false">
+              Servicios
+              <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06z"/></svg>
+            </button>
+            <div class="ul-dropdown-menu">
+              <a href="paqueteria.html" class="ul-dropdown-item active">Paquetería y Encomiendas</a>
+              <a href="postal.html" class="ul-dropdown-item">Correo Postal</a>
+            </div>
+          </li>
+          <li><a href="destinos.html" class="ul-nav-link">Destinos</a></li>
+          <li><a href="nosotros.html" class="ul-nav-link">Nosotros</a></li>
+          <li><a href="tracking.html" class="ul-nav-link">Seguimiento</a></li>
+        </ul>
+
+        <div class="ul-nav-actions">
+          <a href="tracking.html" class="btn btn-primary btn-sm">Rastrear Envío</a>
+          <a href="admin.html" class="btn btn-ghost btn-sm">Panel</a>
+        </div>
+      </div>
+
+      <button type="button" class="ul-nav-toggle" data-nav-toggle aria-label="Abrir menú" aria-expanded="false">
+        <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <div class="ul-nav-backdrop" data-nav-backdrop></div>
+
+  <main>
+    <section class="page-banner page-banner--paqueteria">
+      <div class="ul-container">
+        <span class="page-banner-eyebrow">Soluciones Logísticas</span>
+        <h1 class="page-banner-title">Servicio de paquetería y encomiendas</h1>
+        <p class="page-banner-desc">
+          Envíos rápidos, seguros y trazables para empresas y particulares. Cotizá tu envío en segundos.
+        </p>
+      </div>
+    </section>
+
+    <section class="ul-section">
+      <div class="ul-container split-layout">
+        <div class="info-panel">
+          <span class="section-eyebrow">Qué ofrecemos</span>
+          <h2 class="section-title section-title--left">Rapidez, fiabilidad y transparencia</h2>
+          <p>
+            En Urban Logic, ofrecemos servicios logísticos diseñados para satisfacer tus necesidades con rapidez y eficiencia. Nuestros principales servicios incluyen:
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-bullet" aria-hidden="true">✓</span>
+              <div><strong>Servicio ágil y rápido:</strong> Entregamos tus paquetes sin demoras.</div>
+            </li>
+            <li>
+              <span class="feature-bullet" aria-hidden="true">✓</span>
+              <div><strong>Servicios 24 y 48 horas:</strong> Opciones de entrega rápida y flexible según tu urgencia.</div>
+            </li>
+            <li>
+              <span class="feature-bullet" aria-hidden="true">✓</span>
+              <div><strong>Seguimiento en tiempo real:</strong> Monitoreá cada etapa de tu envío desde nuestra web.</div>
+            </li>
+            <li>
+              <span class="feature-bullet" aria-hidden="true">✓</span>
+              <div><strong>Paquetería hasta 50 kg:</strong> Capacidad adaptada a encomiendas personales y comerciales.</div>
+            </li>
+          </ul>
+
+          <p>
+            Nos comprometemos a ofrecerte soluciones logísticas de alta calidad, acompañándote desde el retiro hasta la confirmación de entrega.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <h3 class="form-card-title">Envianos tus datos</h3>
+          <p class="form-card-subtitle">Completá el formulario para recibir una cotización personalizada.</p>
+
+          <form action="https://formsubmit.co/lucianitoseguel@gmail.com" method="POST" class="form-grid">
+            <div class="form-group">
+              <label for="name">Nombre y Apellido *</label>
+              <input class="form-control" type="text" id="name" name="name" placeholder="Ej. Juan Pérez" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="email">Correo Electrónico *</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="nombre@correo.com" required>
+              </div>
+              <div class="form-group">
+                <label for="tel">Teléfono *</label>
+                <input class="form-control" type="tel" id="tel" name="tel" placeholder="+54 9 261 ..." required>
               </div>
             </div>
-          </nav>
-        
-    
-    <main>
 
-<!---------------------------------------------------------PORTADA------------------------------------------------------------->
-    
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="Desde">Origen *</label>
+                <select class="form-control" id="Desde" name="Desde" required>
+                  <option value="" disabled selected>Seleccionar</option>
+                  <option value="Las Heras">Las Heras</option>
+                  <option value="Mendoza">Mendoza</option>
+                  <option value="Godoy Cruz">Godoy Cruz</option>
+                  <option value="Guaymallén">Guaymallén</option>
+                  <option value="Luján de Cuyo">Luján de Cuyo</option>
+                  <option value="Interior de Mendoza">Interior de Mendoza</option>
+                  <option value="San Juan">San Juan</option>
+                  <option value="San Luis">San Luis</option>
+                  <option value="Buenos Aires">Buenos Aires</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
 
-<div id="portbackground">
-     
-     
-   
-</div>
+              <div class="form-group">
+                <label for="Hasta">Destino *</label>
+                <select class="form-control" id="Hasta" name="Hasta" required>
+                  <option value="" disabled selected>Seleccionar</option>
+                  <option value="Las Heras">Las Heras</option>
+                  <option value="Mendoza">Mendoza</option>
+                  <option value="Godoy Cruz">Godoy Cruz</option>
+                  <option value="Guaymallén">Guaymallén</option>
+                  <option value="Luján de Cuyo">Luján de Cuyo</option>
+                  <option value="Interior de Mendoza">Interior de Mendoza</option>
+                  <option value="San Juan">San Juan</option>
+                  <option value="San Luis">San Luis</option>
+                  <option value="Buenos Aires">Buenos Aires</option>
+                </select>
+              </div>
+            </div>
 
-<section>
-    <h2 id="objh2" >servicio de paquetería y encomiendas</h2>
-   
-    <p id="paqueteriaypostal"></p>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="kg">Kg estimado *</label>
+                <input class="form-control" type="number" id="kg" name="kg" min="1" max="50" step="0.5" placeholder="Ej. 5" required>
+              </div>
+              <div class="form-group">
+                <label for="Bulto">Cantidad de bultos *</label>
+                <input class="form-control" type="number" id="Bulto" name="Bulto" min="1" placeholder="Ej. 2" required>
+              </div>
+            </div>
 
-<!--Whats next-->
+            <div class="form-group">
+              <label for="Mensaje">Comentarios (opcional)</label>
+              <textarea class="form-control" id="Mensaje" name="Mensaje" rows="3" placeholder="Indicá dimensiones, horarios de retiro o detalles adicionales..."></textarea>
+            </div>
 
-<!---------------------------------------------------------CAJAS Y SERVICIOS PRINCIPALES------------------------------------------------------------->
-    
+            <input type="hidden" name="_next" value="https://lucianoseguel.github.io/Urban-logic-correo-privado/thanks.html">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_subject" value="Cotizacion de paqueteria">
+            <input type="hidden" name="_template" value="table">
 
+<<<<<<< HEAD
+            <button type="submit" class="btn btn-primary btn-lg">Solicitar Cotización</button>
+          </form>
+=======
 <aside class="formulario1" id="todoelform">
     
     <div id="descripcion">
@@ -219,17 +307,74 @@
             <img id="icodown" src="images/logo.png" alt="logo">
           </a>
           <span class="mb-3 mb-md-0 text-body-secondary">© 2025 Urban logic Mendoza</span>
+>>>>>>> 8fa5e4daa36deb5dc64af023b13b57bec77bdaf6
         </div>
-     
-        <!-----------------------facebook------------------------------------------------------------->
+      </div>
+    </section>
+  </main>
 
+<<<<<<< HEAD
+  <!-- FOOTER -->
+  <footer class="ul-footer">
+    <div class="ul-container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-wrap">
+            <span class="footer-logo-badge"><img src="images/logo.png" alt="Urban Logic"></span>
+            <span class="footer-brand-title">URBAN LOGIC</span>
+          </div>
+          <p class="footer-desc">Centro logístico y correo privado en Mendoza, Argentina. Soluciones en paquetería, encomiendas y distribución postal.</p>
+        </div>
+        <div>
+          <h4 class="footer-heading">Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="paqueteria.html">Paquetería y Encomiendas</a></li>
+            <li><a href="postal.html">Correo Postal</a></li>
+            <li><a href="destinos.html">Destinos y Cobertura</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Herramientas</h4>
+          <ul class="footer-links">
+            <li><a href="tracking.html">Seguimiento de Envíos</a></li>
+            <li><a href="admin.html">Panel de Control</a></li>
+            <li><a href="mailto:urbanlogicsrl@gmail.com">urbanlogicsrl@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Urban Logic Mendoza · RNPSP N° 1074</span>
+        <div class="footer-socials">
+          <a class="footer-social-btn" href="#" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/></svg>
+          </a>
+          <a class="footer-social-btn" href="https://www.instagram.com/centrologistico.urbanlogic?igsh=MW1rNnBsd3lmbmR6cQ==" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>
+          </a>
+          <a class="footer-social-btn" href="mailto:urbanlogicsrl@gmail.com" aria-label="Correo electrónico">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 16 16"><path d="M2 2A2 2 0 0 0 .05 3.555L8 8.414l7.95-4.859A2 2 0 0 0 14 2zm-2 9.8V4.698l5.803 3.546zm6.761-2.97-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 9.671V4.697l-5.803 3.546.338.208A4.5 4.5 0 0 1 12.5 8c1.414 0 2.675.652 3.5 1.671"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+=======
         <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
           <li class="ms-3"><a class="text-body-secondary" target="_blank" href="https://www.facebook.com/profile.php?id=61558481514237"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"  class="bi bi-facebook" viewBox="0 0 16 16">
             <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
           </svg></a></li>
+>>>>>>> 8fa5e4daa36deb5dc64af023b13b57bec77bdaf6
 
-        <!-----------------------Instagram------------------------------------------------------------->
+  <a class="whatsapp-float" href="https://wa.link/wl1j5v" target="_blank" rel="noopener" aria-label="WhatsApp Paquetería">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
 
+<<<<<<< HEAD
+  <script src="scripts/nav.js"></script>
+  <script src="scripts/index.js" defer></script>
+=======
           <li class="ms-3"><a class="text-body-secondary" target="_blank" href="https://www.instagram.com/centrologistico.urbanlogic?igsh=MW1rNnBsd3lmbmR6cQ=="><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"  class="bi bi-instagram" viewBox="0 0 16 16">
             <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
           </svg></a></li>
@@ -251,5 +396,6 @@
     <script src="assets/dist/js/bootstrap.bundle.min.js"></script>
     
     
+>>>>>>> 8fa5e4daa36deb5dc64af023b13b57bec77bdaf6
 </body>
 </html>

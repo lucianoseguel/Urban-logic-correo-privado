@@ -1,0 +1,444 @@
+/* =========================================================
+   URBAN LOGIC — ADMIN CONTROL PANEL STYLES
+   ========================================================= */
+
+.admin-header-bar {
+  background: linear-gradient(135deg, var(--color-dark) 0%, #1F2D42 65%, #3C352E 100%);
+  color: #FFFFFF;
+  padding: 2.25rem 0 4.5rem;
+}
+
+.admin-header-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.admin-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.admin-subtitle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  margin-top: 0.35rem;
+  max-width: 620px;
+}
+
+.connection-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  max-width: 100%;
+}
+
+.connection-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+}
+
+.connection-pill.is-demo .connection-dot {
+  background: #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+}
+
+.connection-pill.is-error .connection-dot {
+  background: #EF4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28);
+}
+
+.admin-main-wrap {
+  margin-top: -2.75rem;
+  padding-bottom: 4rem;
+  position: relative;
+  z-index: 4;
+}
+
+/* KPI Row */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.4rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-taupe);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--color-dark);
+}
+
+.kpi-card--blue .kpi-value {
+  color: var(--color-primary);
+}
+
+.kpi-card--green .kpi-value {
+  color: #15803D;
+}
+
+.kpi-card--taupe .kpi-value {
+  color: var(--color-taupe);
+}
+
+/* Main Admin Grid */
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.admin-panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.admin-panel-head {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.admin-panel-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.admin-panel-body {
+  padding: 1.5rem;
+}
+
+/* Tracking input row with generator */
+.tracking-gen-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.tracking-gen-row .form-control {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Filters toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  background: #FAF9F8;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar-search {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.toolbar-filter {
+  flex: 0 1 210px;
+  min-width: 0;
+}
+
+/* Shipments List */
+.shipments-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.shipment-row {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: background-color var(--transition);
+}
+
+.shipment-row:last-child {
+  border-bottom: none;
+}
+
+.shipment-row:hover {
+  background-color: #FAFBFC;
+}
+
+.shipment-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 0.85rem;
+}
+
+.shipment-tracking-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.shipment-tracking-code {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: 0.05em;
+  color: var(--color-primary-dark);
+}
+
+.shipment-service-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.22rem 0.62rem;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--color-taupe-dark);
+}
+
+.shipment-updated-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.shipment-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.shipment-meta > div {
+  min-width: 0;
+}
+
+.shipment-meta strong {
+  display: block;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-taupe);
+  margin-bottom: 0.12rem;
+}
+
+.shipment-meta span {
+  color: var(--text-main);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.shipment-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.status-update-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.status-select {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  cursor: pointer;
+  min-width: 0;
+}
+
+.status-select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.status-note-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #FAFAFA;
+  font-size: 0.88rem;
+}
+
+.status-note-input:focus {
+  border-color: var(--color-primary);
+  background: #FFFFFF;
+  outline: none;
+}
+
+.shipment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.empty-list-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-list-state h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-dark);
+  margin-bottom: 0.35rem;
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS — ADMIN
+   ========================================================= */
+@media (max-width: 1120px) {
+  .admin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 780px) {
+  .admin-header-bar {
+    padding: 1.75rem 0 4rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .shipment-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-header-actions {
+    width: 100%;
+  }
+
+  .admin-header-actions .btn {
+    flex: 1;
+  }
+
+  .toolbar {
+    padding: 0.9rem 1rem;
+  }
+
+  .toolbar-search,
+  .toolbar-filter {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .admin-panel-head,
+  .admin-panel-body,
+  .shipment-row {
+    padding: 1.05rem;
+  }
+
+  .status-update-group {
+    flex: 1 1 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .status-select,
+  .status-note-input,
+  .status-update-group .btn {
+    width: 100%;
+  }
+
+  .shipment-actions {
+    width: 100%;
+  }
+
+  .shipment-actions .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 440px) {
+  .kpi-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tracking-gen-row {
+    flex-direction: column;
+  }
+
+  .tracking-gen-row .btn {
+    width: 100%;
+  }
+}

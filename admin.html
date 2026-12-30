@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Panel de control operativo de Urban Logic conectado a Firebase Realtime Database para gestión de pedidos, estados y tracking.">
+  <title>Panel de Control | Urban Logic</title>
+  <link rel="icon" href="images/icono.png" type="image/png">
+  <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="ul-header">
+    <nav class="ul-container ul-nav" aria-label="Navegación principal">
+      <a class="ul-brand" href="index.html">
+        <img src="images/logo.png" alt="Logo Urban Logic">
+        <span class="ul-brand-text">
+          <span class="ul-brand-name">URBAN LOGIC</span>
+          <span class="ul-brand-sub">Panel de Control</span>
+        </span>
+      </a>
+
+      <div class="ul-nav-drawer" data-nav-drawer>
+        <ul class="ul-nav-links">
+          <li><a href="index.html" class="ul-nav-link">Inicio</a></li>
+          <li><a href="paqueteria.html" class="ul-nav-link">Paquetería</a></li>
+          <li><a href="postal.html" class="ul-nav-link">Postal</a></li>
+          <li><a href="tracking.html" class="ul-nav-link">Seguimiento</a></li>
+          <li><a href="admin.html" class="ul-nav-link active">Panel</a></li>
+        </ul>
+
+        <div class="ul-nav-actions">
+          <a href="tracking.html" class="btn btn-outline btn-sm">Vista Cliente</a>
+        </div>
+      </div>
+
+      <button type="button" class="ul-nav-toggle" data-nav-toggle aria-label="Abrir menú" aria-expanded="false">
+        <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+  </header>
+  <div class="ul-nav-backdrop" data-nav-backdrop></div>
+
+  <main>
+    <!-- HEADER BAR -->
+    <section class="admin-header-bar">
+      <div class="ul-container admin-header-flex">
+        <div>
+          <h1 class="admin-title">Panel de Control de Envíos</h1>
+          <p class="admin-subtitle">
+            Creá pedidos (POST), consultá el listado completo (GET) y actualizá estados en tiempo real con Firebase Realtime Database.
+          </p>
+        </div>
+
+        <div class="admin-header-actions">
+          <span class="connection-pill" id="connection-pill">
+            <span class="connection-dot"></span>
+            <span id="connection-label">Verificando conexión...</span>
+          </span>
+          <button type="button" class="btn btn-outline-light btn-sm" id="refresh-btn">
+            ↻ Actualizar lista (GET)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-main-wrap">
+      <div class="ul-container">
+        <div id="admin-env-banner" hidden></div>
+
+        <!-- KPI SUMMARY -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Envíos</span>
+            <span class="kpi-value" id="kpi-total">0</span>
+          </div>
+          <div class="kpi-card kpi-card--taupe">
+            <span class="kpi-label">Pendientes / Centro</span>
+            <span class="kpi-value" id="kpi-pending">0</span>
+          </div>
+          <div class="kpi-card kpi-card--blue">
+            <span class="kpi-label">En Tránsito / Reparto</span>
+            <span class="kpi-value" id="kpi-transit">0</span>
+          </div>
+          <div class="kpi-card kpi-card--green">
+            <span class="kpi-label">Entregados</span>
+            <span class="kpi-value" id="kpi-delivered">0</span>
+          </div>
+        </div>
+
+        <div class="admin-grid">
+          <!-- COLUMNA IZQUIERDA: NUEVO PEDIDO (POST) -->
+          <aside class="admin-panel-card">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title">Nuevo Pedido (POST)</h2>
+            </div>
+            <div class="admin-panel-body">
+              <form id="create-shipment-form" class="form-grid">
+                <div class="form-group">
+                  <label for="f-tracking">Número de Tracking *</label>
+                  <div class="tracking-gen-row">
+                    <input class="form-control" type="text" id="f-tracking" name="trackingNumber" required>
+                    <button type="button" class="btn btn-ghost btn-sm" id="gen-tracking-btn" title="Generar código automático">
+                      Generar
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-cliente">Cliente / Remitente *</label>
+                  <input class="form-control" type="text" id="f-cliente" name="cliente" placeholder="Nombre o empresa" required>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-destinatario">Destinatario *</label>
+                  <input class="form-control" type="text" id="f-destinatario" name="destinatario" placeholder="Persona o comercio" required>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="f-telefono">Teléfono</label>
+                    <input class="form-control" type="tel" id="f-telefono" name="telefono" placeholder="+54 9 261...">
+                  </div>
+                  <div class="form-group">
+                    <label for="f-servicio">Servicio *</label>
+                    <select class="form-control" id="f-servicio" name="servicio" required>
+                      <option value="Paquetería">Paquetería</option>
+                      <option value="Postal">Correo Postal</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="f-origen">Origen *</label>
+                    <select class="form-control" id="f-origen" name="origen" required>
+                      <option value="Mendoza">Mendoza</option>
+                      <option value="Las Heras">Las Heras</option>
+                      <option value="Godoy Cruz">Godoy Cruz</option>
+                      <option value="Guaymallén">Guaymallén</option>
+                      <option value="Luján de Cuyo">Luján de Cuyo</option>
+                      <option value="Interior de Mendoza">Interior de Mendoza</option>
+                      <option value="San Juan">San Juan</option>
+                      <option value="San Luis">San Luis</option>
+                      <option value="Buenos Aires">Buenos Aires</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="f-destino">Destino *</label>
+                    <select class="form-control" id="f-destino" name="destino" required>
+                      <option value="Godoy Cruz">Godoy Cruz</option>
+                      <option value="Mendoza">Mendoza</option>
+                      <option value="Las Heras">Las Heras</option>
+                      <option value="Guaymallén">Guaymallén</option>
+                      <option value="Luján de Cuyo">Luján de Cuyo</option>
+                      <option value="Interior de Mendoza">Interior de Mendoza</option>
+                      <option value="San Juan">San Juan</option>
+                      <option value="San Luis">San Luis</option>
+                      <option value="Buenos Aires">Buenos Aires</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="f-bultos">Bultos</label>
+                    <input class="form-control" type="number" id="f-bultos" name="bultos" min="1" value="1">
+                  </div>
+                  <div class="form-group">
+                    <label for="f-peso">Peso (kg)</label>
+                    <input class="form-control" type="number" id="f-peso" name="pesoKg" min="0.1" step="0.1" value="1">
+                  </div>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="f-estado">Estado Inicial *</label>
+                    <select class="form-control" id="f-estado" name="estado" required>
+                      <option value="pendiente">Pedido recibido</option>
+                      <option value="en_preparacion">En centro logístico</option>
+                      <option value="en_transito">En tránsito</option>
+                      <option value="en_reparto">En reparto</option>
+                      <option value="entregado">Entregado</option>
+                      <option value="incidencia">Reprogramado / Incidencia</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="f-estimada">Entrega estimada</label>
+                    <input class="form-control" type="text" id="f-estimada" name="fechaEstimada" placeholder="24 - 48 hs">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="f-ubicacion">Ubicación inicial</label>
+                  <input class="form-control" type="text" id="f-ubicacion" name="ubicacionActual" placeholder="Ej. Centro Logístico Mendoza">
+                </div>
+
+                <div class="form-group">
+                  <label for="f-notas">Observaciones</label>
+                  <textarea class="form-control" id="f-notas" name="notas" rows="2" placeholder="Detalle inicial del envío..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg" id="create-submit-btn">
+                  + Registrar Pedido
+                </button>
+              </form>
+            </div>
+          </aside>
+
+          <!-- COLUMNA DERECHA: LISTADO EN TIEMPO REAL (GET / PATCH / DELETE) -->
+          <section class="admin-panel-card">
+            <div class="admin-panel-head">
+              <div>
+                <h2 class="admin-panel-title">Listado de Envíos y Tracking</h2>
+              </div>
+              <span id="list-count-badge" class="shipment-service-tag">0 registros</span>
+            </div>
+
+            <div class="toolbar">
+              <input
+                type="search"
+                id="search-input"
+                class="form-control toolbar-search"
+                placeholder="Buscar por N° de tracking, cliente o destinatario..."
+              >
+              <select id="status-filter" class="form-control toolbar-filter" aria-label="Filtrar por estado">
+                <option value="all">Todos los estados</option>
+                <option value="pendiente">Pedido recibido</option>
+                <option value="en_preparacion">En centro logístico</option>
+                <option value="en_transito">En tránsito</option>
+                <option value="en_reparto">En reparto</option>
+                <option value="entregado">Entregado</option>
+                <option value="incidencia">Reprogramado / Incidencia</option>
+              </select>
+            </div>
+
+            <div id="shipments-list" class="shipments-list">
+              <div class="empty-list-state">
+                <div class="spinner" aria-hidden="true"></div>
+                <h4>Cargando envíos...</h4>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ul-footer">
+    <div class="ul-container">
+      <div class="footer-bottom footer-bottom--compact">
+        <span>© 2026 Urban Logic Mendoza · Panel Operativo conectado a Firebase Realtime Database</span>
+        <a href="tracking.html" class="btn btn-outline-light btn-sm">Ir al Seguimiento Público</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="scripts/nav.js"></script>
+  <script type="module" src="scripts/admin.js"></script>
+</body>
+</html>

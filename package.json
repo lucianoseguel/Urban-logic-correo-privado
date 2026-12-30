@@ -1,0 +1,13 @@
+{
+  "name": "urban-logic-correo-privado",
+  "version": "2.0.0",
+  "description": "Sitio web, sistema de seguimiento (tracking) y panel de control con Firebase Realtime Database para Urban Logic Mendoza.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build:env": "node scripts/build-env.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

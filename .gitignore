@@ -1,2 +1,13 @@
+<<<<<<< HEAD
+# Variables de entorno sensibles
+.env
+scripts/env-config.js
+
+# Dependencias y archivos temporales
+node_modules/
+.DS_Store
+Thumbs.db
+=======
 scripts/consulassupabase.js
 Historias y publicaciones
+>>>>>>> 8fa5e4daa36deb5dc64af023b13b57bec77bdaf6
